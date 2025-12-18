@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Agentic RAG - AI-powered research and writing assistant using CrewAI">
+    <meta name="keywords" content="AI, RAG, Agentic AI, CrewAI, Research Assistant">
+    <title>Agentic RAG - AI Research Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-icon">🤖</div>
+                    <div>
+                        <h1 class="logo-title">Agentic RAG</h1>
+                        <p class="logo-subtitle">AI Research Assistant</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button id="themeToggle" class="icon-btn" title="Toggle theme">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                    <button id="clearHistory" class="icon-btn" title="Clear history">
+                        <span>🗑️</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Query Section -->
+            <section class="query-section">
+                <div class="glass-card">
+                    <h2 class="section-title">Ask Your Question</h2>
+                    <form id="queryForm" class="query-form">
+                        <div class="input-group">
+                            <textarea 
+                                id="queryInput" 
+                                class="query-input" 
+                                placeholder="What would you like to know? (e.g., What is quantum computing?)"
+                                rows="3"
+                                required
+                            ></textarea>
+                            <button type="submit" id="submitBtn" class="submit-btn">
+                                <span class="btn-text">Ask AI</span>
+                                <span class="btn-icon">→</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Response Section -->
+            <section id="responseSection" class="response-section hidden">
+                <div class="glass-card">
+                    <div class="section-header">
+                        <h2 class="section-title">AI Response</h2>
+                        <div class="response-actions">
+                            <button id="exportJson" class="action-btn" title="Export as JSON">
+                                <span>📄 JSON</span>
+                            </button>
+                            <button id="exportMarkdown" class="action-btn" title="Export as Markdown">
+                                <span>📝 MD</span>
+                            </button>
+                            <button id="exportText" class="action-btn" title="Export as Text">
+                                <span>📋 TXT</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="responseContent" class="response-content">
+                        <!-- Response will be displayed here -->
+                    </div>
+                    <div id="loadingIndicator" class="loading-indicator hidden">
+                        <div class="loading-spinner"></div>
+                        <p class="loading-text">AI agents are researching and writing...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History Section -->
+            <section id="historySection" class="history-section hidden">
+                <div class="glass-card">
+                    <h2 class="section-title">Query History</h2>
+                    <div id="historyContent" class="history-content">
+                        <!-- History items will be displayed here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by <strong>CrewAI</strong> & <strong>LitServe</strong></p>
+            <div class="status-indicator">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText">Checking connection...</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">
+        <span id="toastMessage"></span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
